@@ -1,0 +1,5 @@
+horizon,label,mae,mse,rmse
+96,Short-term,1.8116,5.7063,2.3888
+192,Medium-term,2.187,8.4794,2.9119
+336,Long-term,2.6579,12.3541,3.5148
+720,Very long-term,3.1998,17.1553,4.1419

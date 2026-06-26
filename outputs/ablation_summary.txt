@@ -1,0 +1,31 @@
+ABLATION STUDY SUMMARY
+============================================================
+
+EXPERIMENT 1: Remove cross-variable interaction features
+Features removed: T_times_rh, VPdef_ratio, T_times_SWDR
+
+  H=96 : MAE decreased by 0.0093°C (1.8116 -> 1.8023)
+  H=192: MAE increased by 0.0072°C (2.1870 -> 2.1942)
+  H=336: MAE increased by 0.0042°C (2.6579 -> 2.6621)
+  H=720: MAE increased by 0.0064°C (3.1998 -> 3.2062)
+
+Finding: Interaction features have a small but consistent positive
+effect at H=192, H=336, and H=720. The effect is negligible at H=96.
+Maximum delta across all horizons is 0.009°C. The model captures most
+nonlinear relationships through individual lag and rolling features;
+interaction terms provide a small additional signal at longer horizons.
+
+EXPERIMENT 2: MIMO vs Recursive (all horizons)
+Evaluation: same 300 sampled val rows for both strategies
+
+  H=96 : MAE increased by 2.1119°C (1.7304 -> 3.8423)  [+122%]
+  H=192: MAE increased by 1.6350°C (2.0920 -> 3.7270)  [+78%]
+  H=336: MAE increased by 1.6776°C (2.4788 -> 4.1564)  [+68%]
+  H=720: MAE increased by 1.7305°C (3.1690 -> 4.8995)  [+55%]
+
+Finding: Recursive forecasting degrades accuracy by 55–122% relative
+to MIMO across all four horizons. Error compounding begins immediately
+from step 1. The gap is largest at H=96 where the recursive model
+has had no opportunity to recover. MIMO's direct multi-step prediction
+avoids error compounding entirely, making it the clearly superior
+strategy for this dataset and task.

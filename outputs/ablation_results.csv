@@ -1,0 +1,5 @@
+horizon,label,baseline_mae,exp1_no_interactions_mae,exp1_delta,exp2_recursive_mae,exp2_delta
+96,Short-term,1.8116,1.8023,-0.0093,3.8423,2.0307
+192,Medium-term,2.187,2.1942,0.0072,3.727,1.54
+336,Long-term,2.6579,2.6621,0.0042,4.1564,1.4985
+720,Very long-term,3.1998,3.2062,0.0064,4.8995,1.6997
